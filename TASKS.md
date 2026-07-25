@@ -1,0 +1,129 @@
+# Niric — Görevler
+
+---
+
+## Phase 0 — Kurulum
+
+- [x] Repository oluşturuldu
+- [x] Python ortamı kuruldu (uv, .venv, .python-version)
+- [x] pyproject.toml oluşturuldu
+- [x] Proje yapısı oluşturuldu (src/, sandbox/)
+- [ ] `niric.py` CLI giriş noktası (`--help` çalışıyor olmalı)
+- [ ] `src/core/config.py` — yollar ve sabitler
+- [ ] `src/core/logger.py` — INFO, WARNING, ERROR, DEBUG
+
+---
+
+## Phase 1 — Modeller
+
+- [ ] `src/models/result.py` — Result modeli
+- [ ] `src/models/context.py` — BuildContext modeli
+- [ ] `src/models/module.py` — Module modeli
+- [ ] `src/models/build.py` — Build metadata modeli
+
+---
+
+## Phase 2 — Scanner
+
+- [ ] `src/core/scanner.py`
+  - [ ] Module dosyalarını keşfet
+  - [ ] Bind dosyalarını keşfet
+  - [ ] Theme dosyalarını keşfet
+  - [ ] Metadata oku (`@name`, `@require`, `@optional`, `@enabled`)
+  - [ ] Gizli ve geçici dosyaları atla
+- [ ] Scanner testleri
+
+---
+
+## Phase 3 — Validator
+
+- [ ] `src/core/validator.py`
+  - [ ] Eksik modülleri tespit et
+  - [ ] Döngüsel bağımlılıkları tespit et
+  - [ ] Yinelenen isim, bind ve değişken çakışmalarını tespit et
+  - [ ] Boş veya okunamayan dosyaları tespit et
+  - [ ] Geçersiz theme referansını tespit et
+- [ ] Validator testleri
+
+---
+
+## Phase 4 — Dependency Resolver
+
+- [ ] `src/core/dependency.py`
+  - [ ] Topological sort
+  - [ ] Döngüsel bağımlılık tespiti
+  - [ ] Eksik bağımlılık tespiti
+- [ ] Dependency resolver testleri
+
+---
+
+## Phase 5 — Builder
+
+- [ ] `src/core/builder.py`
+  - [ ] Modülleri çözülmüş sırayla birleştir
+  - [ ] Header ve ayraç ekle
+  - [ ] Theme uygula
+  - [ ] Bind'ları ekle
+  - [ ] Sonucu string olarak döndür (dosya yazma yok)
+- [ ] Builder testleri
+
+---
+
+## Phase 6 — Output ve History
+
+- [ ] `src/core/checksum.py` — SHA256, değişmemiş build'i atla
+- [ ] `src/core/writer.py` — build'i yaz, active'i güncelle
+- [ ] `src/core/history.py` — build ID'leri, history.json, rollback bilgisi
+- [ ] `src/core/state.py` — runtime state
+- [ ] Output ve history testleri
+
+---
+
+## Phase 7 — Deployment
+
+- [ ] `src/core/deployment.py` — active build'i `~/.config/niri/config.kdl`'e kopyala
+- [ ] `src/core/reload.py` — `niri msg reload` çalıştır, sonucu yakala
+- [ ] `src/core/notifications.py` — masaüstü bildirimleri
+- [ ] Deployment testleri
+
+---
+
+## Phase 8 — Theme Desteği
+
+- [ ] `src/core/theme.py`
+  - [ ] Aktif theme'i bul
+  - [ ] Theme dosyasını doğrula
+  - [ ] Yükle ve builder'a aktar
+- [ ] Theme testleri
+
+---
+
+## Phase 9 — CLI
+
+- [ ] `niric.py` içindeki tüm komutlar
+  - [ ] `build`
+  - [ ] `watch`
+  - [ ] `validate`
+  - [ ] `reload`
+  - [ ] `history`
+  - [ ] `rollback <id>`
+  - [ ] `theme list`
+  - [ ] `theme set <isim>`
+
+---
+
+## Phase 10 — Watcher
+
+- [ ] `src/core/watcher.py`
+  - [ ] Workspace'teki dosya değişikliklerini izle
+  - [ ] Değişiklikte build tetikle
+  - [ ] Alakasız değişiklikleri atla
+
+---
+
+## Phase 11 — v1.0
+
+- [ ] Tüm phase'ler tamamlandı
+- [ ] Tüm testler geçiyor
+- [ ] README tamamlandı
+- [ ] Gerçek Niri kurulumunda test edildi
