@@ -1,8 +1,12 @@
 from typer import Typer
 
+# pyrefly: ignore [missing-import]
 from src.core.config import Config
+# pyrefly: ignore [missing-import]
 from src.core.workspace import WorkspaceManager
+# pyrefly: ignore [missing-import]
 from src.core.logger import Logger
+# pyrefly: ignore [missing-import]
 from src.core.console import Console
 
 

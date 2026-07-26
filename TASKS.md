@@ -18,10 +18,10 @@
 
 ## Phase 1 — Modeller
 
-- [ ] `src/models/result.py` — Result modeli
-- [ ] `src/models/context.py` — BuildContext modeli
-- [ ] `src/models/module.py` — Module modeli
-- [ ] `src/models/build.py` — Build metadata modeli
+- [x] `src/models/result.py` — Result modeli
+- [x] `src/models/context.py` — BuildContext modeli
+- [x] `src/models/module.py` — Module modeli
+- [x] `src/models/build.py` — Build metadata modeli
 
 ---
 
