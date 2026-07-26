@@ -8,9 +8,11 @@
 - [x] Python ortamı kuruldu (uv, .venv, .python-version)
 - [x] pyproject.toml oluşturuldu
 - [x] Proje yapısı oluşturuldu (src/, sandbox/)
-- [ ] `niric.py` CLI giriş noktası (`--help` çalışıyor olmalı)
-- [ ] `src/core/config.py` — yollar ve sabitler
-- [ ] `src/core/logger.py` — INFO, WARNING, ERROR, DEBUG
+- [x] `niric.py` CLI giriş noktası (`--help` çalışıyor olmalı)
+- [x] `src/core/config.py` — yollar ve sabitler
+- [x] `src/core/logger.py` — INFO, WARNING, ERROR, DEBUG
+- [x] `src/core/console.py` — colors, symbols, status
+- [x] `src/core/workspace.py` — workspace hazırlama ve kontrol sistemi
 
 ---
 
