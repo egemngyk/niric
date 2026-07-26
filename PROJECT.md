@@ -410,39 +410,41 @@ No component should directly access unrelated components.
 Every layer communicates only through well-defined interfaces.
 
 ```
-                CLI
-                 │
-                 ▼
-           generate.py
-                 │
-        ┌────────┴────────┐
-        ▼                 ▼
-    Watcher          Manual Build
-                 │
-                 ▼
-             BuildManager
-                 │
- ┌───────────────┼────────────────┐
- ▼               ▼                ▼
-Scanner      Validator      DependencyResolver
-                 │
-                 ▼
-             Builder
-                 │
-                 ▼
-            ChecksumManager
-                 │
-                 ▼
-           OutputManager
-                 │
-                 ▼
-          DeploymentManager
-                 │
-                 ▼
-           ReloadManager
-                 │
-                 ▼
-              Logger
+              CLI
+               │
+               ▼
+           niric.py
+               │
+      ┌────────┴────────┐
+      ▼                 ▼
+   Watcher          Manual Build
+                       │
+                       ▼
+                    Scanner
+                       │
+                       ▼
+                   Validator
+                       │
+                       ▼
+              DependencyResolver
+                       │
+                       ▼
+                    Builder
+                       │
+                       ▼
+                    Writer
+                       │
+                       ▼
+                 GitManager          ← commit snapshot
+                       │
+                       ▼
+               DeploymentManager
+                       │
+                       ▼
+                 ReloadManager
+                       │
+                       ▼
+                    Logger
 ```
 
 ---
@@ -537,9 +539,7 @@ The core directory contains every internal subsystem.
 No user configuration should ever exist inside this directory.
 
 ```
-niric/core/
-
-builder.py
+src/core/
 
 scanner.py
 
@@ -547,23 +547,21 @@ validator.py
 
 dependency.py
 
+builder.py
+
 writer.py
+
+git.py
 
 deployment.py
 
 reload.py
 
-history.py
-
-checksum.py
+theme.py
 
 logger.py
 
 config.py
-
-theme.py
-
-state.py
 
 notifications.py
 
@@ -736,37 +734,61 @@ Builder only generates text.
 
 ---
 
-# checksum.py
+# git.py
 
 Purpose
 
-Avoid unnecessary work.
+Manage workspace version control.
 
-Workflow
+The user's workspace must be a git repository.
+
+Git is used as the history, rollback, and change detection system.
+
+Responsibilities
 
 ```
-Generated Build
+Commit snapshot after successful build
 
 ↓
 
-SHA256
+Store build message (from CLI or auto-generated)
 
 ↓
 
-Compare
+Provide rollback via git checkout
 
 ↓
 
-Same
+Provide history via git log
 
 ↓
 
-Stop
+Detect changes via git diff
 ```
 
-If checksum changes
+Change detection
 
-Continue pipeline.
+If git diff shows no changes since last commit
+
+Skip build.
+
+Rollback
+
+```
+niric rollback <commit>
+
+↓
+
+git checkout <commit> -- output.kdl
+
+↓
+
+DeploymentManager
+
+↓
+
+ReloadManager
+```
 
 ---
 
@@ -778,17 +800,13 @@ Write generated configuration.
 
 Responsibilities
 
-Write temporary build
+Write output build to workspace
 
-Write output build
-
-Update active build
-
-Update checksum
-
-Update state
+Update active symlink or file
 
 Writer never reloads Niri.
+
+Writer never commits to git.
 
 ---
 
@@ -842,25 +860,29 @@ Return result.
 
 ---
 
-# history.py
+# git.py (rollback)
 
-Purpose
+Rollback is handled entirely through git.
 
-Manage build history.
+```
+niric rollback <commit-hash>
 
-Responsibilities
+niric rollback HEAD~1
 
-Generate build IDs.
+niric rollback HEAD~3
+```
 
-Store metadata.
+History is readable through git log.
 
-Maintain history.json.
+```
+niric history
 
-Remove expired builds.
+↓
 
-Provide rollback information.
+git log --oneline
+```
 
-History never deletes active build.
+No custom history file is maintained.
 
 ---
 
@@ -924,10 +946,6 @@ Contains project configuration.
 
 Example
 
-Maximum backups
-
-Maximum log size
-
 Theme
 
 Output path
@@ -940,7 +958,7 @@ Notification settings
 
 Watch settings
 
-Checksum algorithm
+Auto-commit message format
 
 Nothing inside this file should require code modifications elsewhere.
 
@@ -964,27 +982,17 @@ Theme never modifies files.
 
 ---
 
-# state.py
+# Git as State
 
-Purpose
+Runtime state is derived from git.
 
-Store runtime state.
+Current active build → git HEAD
 
-Example
+Last successful build → last commit
 
-Last build ID
+Changes since last build → git diff
 
-Last checksum
-
-Current active build
-
-Last deployment
-
-Last successful reload
-
-This data is temporary.
-
-History belongs inside history.json.
+No separate state file is needed.
 
 ---
 

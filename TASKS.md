@@ -69,13 +69,16 @@
 
 ---
 
-## Phase 6 — Output ve History
+## Phase 6 — Writer ve Git Entegrasyonu
 
-- [ ] `src/core/checksum.py` — SHA256, değişmemiş build'i atla
-- [ ] `src/core/writer.py` — build'i yaz, active'i güncelle
-- [ ] `src/core/history.py` — build ID'leri, history.json, rollback bilgisi
-- [ ] `src/core/state.py` — runtime state
-- [ ] Output ve history testleri
+- [ ] `src/core/writer.py` — output dosyasını yaz, active'i güncelle
+- [ ] `src/core/git.py` — git entegrasyonu
+  - [ ] Workspace'in bir git repo olup olmadığını kontrol et
+  - [ ] Build sonrası otomatik commit at
+  - [ ] `git diff` ile değişiklik tespiti (değişiklik yoksa build'i atla)
+  - [ ] `niric history` → `git log --oneline` çıktısı
+  - [ ] `niric rollback <commit>` → `git checkout <commit> -- output.kdl`
+- [ ] Git entegrasyonu testleri
 
 ---
 
@@ -102,11 +105,12 @@
 
 - [ ] `niric.py` içindeki tüm komutlar
   - [ ] `build`
+  - [ ] `build -m "mesaj"` — custom commit mesajı
   - [ ] `watch`
   - [ ] `validate`
   - [ ] `reload`
-  - [ ] `history`
-  - [ ] `rollback <id>`
+  - [ ] `history` — git log çıktısı
+  - [ ] `rollback <commit>` — git checkout ile geri al
   - [ ] `theme list`
   - [ ] `theme set <isim>`
 
