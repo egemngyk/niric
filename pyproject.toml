@@ -1,13 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "niric"
 version = "0.1.0"
 description = "A modular configuration compiler and management system for the Niri Wayland compositor."
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = ["typer"]
+dependencies = [
+    "typer",
+]
 
 [project.scripts]
-niric = "niric:main"
+niric = "niric.__main__:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]

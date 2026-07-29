@@ -1,0 +1,30 @@
+{
+    "version": "0.1.0-dev",
+    "paths": {
+        "niri_target_file": "/home/egemen/.config/niri/config.kdl",
+        "modules_dir": "modules",
+        "binds_dir": "binds",
+        "themes_dir": "themes",
+        "scripts_dir": "scripts",
+        "output_dir": "output",
+        "cache_dir": "cache"
+    },
+    "files": {
+        "niric_config": ".niric",
+        "active_link": "active.kdl",
+        "history_file": "history.json",
+        "build_cache_file": "build.kdl",
+        "build_log_file": "build.log"
+    },
+    "git": {
+        "auto_commit": true,
+        "default_commit_msg_prefix": "build: auto-generated configuration"
+    },
+    "settings": {
+        "active_theme": null,
+        "auto_reload": true,
+        "supported_file_extensions": [
+            ".kdl"
+        ]
+    }
+}

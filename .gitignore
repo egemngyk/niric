@@ -8,3 +8,10 @@ dist/
 .vscode/
 .order
 niric.egg-info/
+
+sandbox/cache/*
+sandbox/output/*
+
+!sandbox/cache/.gitkeep
+!sandbox/output/.gitkeep
+!sandbox/output/history.json
