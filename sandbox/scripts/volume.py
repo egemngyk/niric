@@ -3,7 +3,7 @@
 # @version: 1.0.0
 # @author: Egemen Geyik
 # @enabled: true
-# @shell: python
+# @shell: py
 # @tag: audio
 # @tag: notify
 

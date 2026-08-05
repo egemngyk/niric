@@ -1,7 +1,7 @@
 import typer
 from pathlib import Path
 
-from niric.core import Config, Initializer, Scanner, Parser
+from niric.core import Config, Initializer, Scanner, Parser, Validator
 from niric.models import InitStatus
 
 from niric.cli_helpers import require_workspace, build_logger, confirm
@@ -99,24 +99,54 @@ def build():
 
     console.info("Starting build")
 
-    console.debug("Scanning")
     scanner = Scanner(workspace)
     modules = scanner.scan_modules()
     binds = scanner.scan_binds()
     themes = scanner.scan_themes()
     scripts = scanner.scan_scripts()
-    console.success(f"Found {len(modules)} modules, {len(binds)} binds, {len(themes)} themes, and {len(scripts)} scripts")
+    console.debug(f"Found {len(modules+binds)} modules, {len(themes)} themes, and {len(scripts)} scripts")
     
-    workspace_logger.info(f"Found {len(modules)} modules, {len(binds)} binds, {len(themes)} themes, and {len(scripts)} scripts")
-    global_logger.info(f"Found {len(modules)} modules, {len(binds)} binds, {len(themes)} themes, and {len(scripts)} scripts at {workspace}")
+    workspace_logger.info(f"Found {len(modules+binds)} modules, {len(themes)} themes, and {len(scripts)} scripts")
+    global_logger.info(f"Found {len(modules+binds)} modules, {len(themes)} themes, and {len(scripts)} scripts at {workspace}")
     
-    console.debug("Parsing")
-    parser = Parser(workspace)
+    parser = Parser()
     parsed_modules = parser.parse_modules(modules+binds)
     parsed_themes = parser.parse_themes(themes)
     parsed_scripts = parser.parse_scripts(scripts)
-    console.success(f"Parsed")
 
+    console.debug(f"Parsed {len(parsed_modules)} modules, {len(parsed_themes)} themes, and {len(parsed_scripts)} scripts")
+    workspace_logger.info(f"Parsed {len(parsed_modules)} modules, {len(parsed_themes)} themes, and {len(parsed_scripts)} scripts")
+
+    validator = Validator()
+    result = validator.validate(parsed_modules, parsed_themes, parsed_scripts)
+
+    if result.has_debugs:
+        for debug in result.debugs:
+            path = str(debug[0]).strip(":").removeprefix(str(workspace)).strip("/")
+            console.debug(f"{path} \n        {debug[1]}")
+
+            workspace_logger.debug(f"{path}: {debug[1]}")
+            global_logger.debug(f"{debug[0]}: {debug[1]}")
+
+    if result.has_warnings:
+        for warning in result.warnings:
+            path = str(warning[0]).strip(":").removeprefix(str(workspace)).strip("/")
+            console.warning(f"{path} \n       {warning[1]}")
+
+            workspace_logger.warning(f"{path}: {warning[1]}")
+            global_logger.warning(f"{warning[0]}: {warning[1]}")
+
+    if result.has_errors:
+        for error in result.errors:
+            path = str(error[0]).strip(":").removeprefix(str(workspace)).strip("/")
+            console.error(f"{path} \n        {error[1]}")
+
+            workspace_logger.error(f"{path}: {error[1]}")
+            global_logger.error(f"{error[0]}: {error[1]}")
+        
+        return
+
+    console.success("All metadata files parsed and validated successfully")
 
     console.warning("Build system not implemented yet")
 

@@ -44,19 +44,18 @@
 - [x] Theme metadata oku
 - [x] Script metadata oku
 - [x] Metadata nesnelerini oluştur
-- [ ] Parser testleri
+- [x] Parser testleri
 
 ---
 
 ## Phase 4 — Validator
 
-- [ ] `src/core/validator.py`
-  - [ ] Eksik modülleri tespit et
-  - [ ] Döngüsel bağımlılıkları tespit et
-  - [ ] Yinelenen isim, bind ve değişken çakışmalarını tespit et
-  - [ ] Boş veya okunamayan dosyaları tespit et
-  - [ ] Geçersiz theme referansını tespit et
-- [ ] Validator testleri
+- [x] `src/core/validator.py`
+  - [x] Eksik modülleri tespit et
+  - [x] Yinelenen isim, bind ve değişken çakışmalarını tespit et
+  - [x] Boş veya okunamayan dosyaları tespit et
+  - [x] Geçersiz theme referansını tespit et
+- [x] Validator testleri
 
 ---
 

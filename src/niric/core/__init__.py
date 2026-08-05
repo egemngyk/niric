@@ -5,6 +5,7 @@ from .workspace import WorkspaceTarget
 from .initializer import Initializer
 from .scanner import Scanner
 from .parser import Parser
+from .validator import Validator
 
 __all__ = [
     "Config",
@@ -14,4 +15,5 @@ __all__ = [
     "Initializer",
     "Scanner",
     "Parser",
+    "Validator",
 ]

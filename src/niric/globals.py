@@ -2,7 +2,7 @@ from pathlib import Path
 
 from niric.core import Console, Logger, WorkspaceTarget
 
-console = Console()
+console = Console(debug=True)
 
 GLOBAL_LOG_PATH = Path(Path.home() / ".local" / "niric" / "logs" / "niric.log")
 GLOBAL_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)

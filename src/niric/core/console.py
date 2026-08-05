@@ -17,11 +17,15 @@ class Console:
     Niric terminal output renderer.
     """
 
+    def __init__(self, debug: bool = False):
+        self.debug_enabled = debug
+
     def _print(self, level: str, message: str, color: Color):
         print(f"{color.value}[{level}]{Color.RESET.value} {message}")
 
     def debug(self, message: str):
-        self._print("DEBUG", message, Color.GRAY)
+        if self.debug_enabled:
+            self._print("DEBUG", message, Color.GRAY)
 
     def ask(self, message: str, default: str = "y") -> str:
         return input(f"{Color.LIGHT_BLUE.value}[ASK{Color.RESET.value}] {Color.RESET.value} {message}")

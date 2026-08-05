@@ -38,6 +38,7 @@ class Config:
     SUPPORTED_FILE_EXTENSIONS: tuple = (".kdl",)
     SUPPORTED_KDL_EXTENSIONS: tuple = SUPPORTED_FILE_EXTENSIONS
     SUPPORTED_SCRIPT_EXTENSIONS: tuple = (".sh", ".py")
+    SUPPORTED_SHELLS: list = ["bash", "sh", "zsh", "fish", "py"]
 
     def __init__(self, workspace_path: Path | str):
         """

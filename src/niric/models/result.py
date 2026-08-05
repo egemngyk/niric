@@ -1,24 +1,41 @@
 from dataclasses import dataclass, field
-from typing import Any, List, Optional
 
-@dataclass
+
+@dataclass(slots=True)
 class Result:
     """
-    Standart communication model for all niric components.
+    Base result model shared by Niric components.
     """
-    success: bool
-    message: str
-    payload: Optional[Any] = None
-    errors: List[str] = field(default_factory=list)
-    warnings: List[str] = field(default_factory=list)
 
-    @classmethod
-    def ok(cls, message: str, payload: Any = None) -> "Result":
-        """Creates a successful result object"""
-        return cls(success=True, message=message, payload=payload)
+    debugs: list[str] = field(default_factory=list)
 
-    @classmethod
-    def fail(cls, message: str, errors: Optional[List[str]] = None) -> "Result":
-        """Creates a failed result object"""
-        return cls(success=False, message=message, errors=errors or [])
-    
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+    @property
+    def success(self) -> bool:
+        return not self.errors
+
+    @property
+    def has_errors(self) -> bool:
+        return bool(self.errors)
+
+    @property
+    def has_warnings(self) -> bool:
+        return bool(self.warnings)
+
+    @property
+    def has_debugs(self) -> bool:
+        return bool(self.debugs)
+
+    def merge(self, other: "Result") -> "Result":
+        self.debugs.extend(other.debugs)
+        self.errors.extend(other.errors)
+        self.warnings.extend(other.warnings)
+
+        return self
+
+
+@dataclass(slots=True)
+class ValidatorResult(Result):
+    """Validation result returned by Validator."""

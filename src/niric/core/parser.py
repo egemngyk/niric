@@ -1,7 +1,6 @@
 from pathlib import Path
 from collections import defaultdict
 
-from niric.core import Config
 from niric.models import Module, Theme, Script
 
 
@@ -10,10 +9,10 @@ class Parser:
     High-level parser manager.
     """
 
-    def __init__(self, config: Config):
-        self.module_parser = ModuleParser(config)
-        self.theme_parser = ThemeParser(config)
-        self.script_parser = ScriptParser(config)
+    def __init__(self):
+        self.module_parser = ModuleParser()
+        self.theme_parser = ThemeParser()
+        self.script_parser = ScriptParser()
 
     def parse_modules(self, files: list[Path]) -> list[Module]:
         return self._parse(files, self.module_parser)
@@ -35,15 +34,11 @@ class BaseParser:
 
     COMMENT_PREFIX = "//"
 
-    def __init__(self, config: Config):
-        self.config = config
-
     def parse(self, file: Path):
         raise NotImplementedError
 
     def _read_file(self, file: Path) -> tuple[dict[str, list[str]], str]:
         metadata = defaultdict(list)
-        
 
         with file.open("r", encoding="utf-8") as f:
             for line in f:
@@ -86,7 +81,6 @@ class BaseParser:
         key: str,
     ) -> list[str]:
         return metadata.get(key, [])
-
 
 class ModuleParser(BaseParser):
     """
@@ -134,11 +128,12 @@ class ThemeParser(BaseParser):
             tags=self._list(metadata, "tag"),
         )
 
-
 class ScriptParser(BaseParser):
     """
     Parses script files.
     """
+
+    COMMENT_PREFIX = "#"
 
     def parse(self, file: Path) -> Script:
         metadata, content = self._read_file(file)

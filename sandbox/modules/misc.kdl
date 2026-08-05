@@ -2,6 +2,7 @@
 // @description: Miscellaneous Niri settings
 // @version: 1.0.0
 // @author: Egemen Geyik
-// @enabled: maybe
+// @enabled: true
 // @unknown_key: invalid_value
 
+-
