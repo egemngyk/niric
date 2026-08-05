@@ -27,17 +27,28 @@
 
 ## Phase 2 — Scanner
 
-- [ ] `src/core/scanner.py`
-  - [ ] Module dosyalarını keşfet
-  - [ ] Bind dosyalarını keşfet
-  - [ ] Theme dosyalarını keşfet
-  - [ ] Metadata oku (`@name`, `@require`, `@optional`, `@enabled`)
-  - [ ] Gizli ve geçici dosyaları atla
-- [ ] Scanner testleri
+- [x] `src/core/scanner.py`
+  - [x] Module dosyalarını keşfet
+  - [x] Bind dosyalarını keşfet
+  - [x] Theme dosyalarını keşfet
+  - [x] Scripts dosyalarını keşfet
+  - [x] Gizli ve geçici dosyaları atla
+- [x] Scanner testleri
 
 ---
 
-## Phase 3 — Validator
+## Phase 3 — Metadata Parser
+
+- [ ] Module metadata oku (@name, @require, @optional, @enabled)
+- [ ] Bind metadata oku
+- [ ] Theme metadata oku
+- [ ] Script metadata oku
+- [ ] Metadata nesnelerini oluştur
+- [ ] Parser testleri
+
+---
+
+## Phase 4 — Validator
 
 - [ ] `src/core/validator.py`
   - [ ] Eksik modülleri tespit et
@@ -49,7 +60,7 @@
 
 ---
 
-## Phase 4 — Dependency Resolver
+## Phase 5 — Dependency Resolver
 
 - [ ] `src/core/dependency.py`
   - [ ] Topological sort
@@ -59,7 +70,7 @@
 
 ---
 
-## Phase 5 — Builder
+## Phase 6 — Builder
 
 - [ ] `src/core/builder.py`
   - [ ] Modülleri çözülmüş sırayla birleştir
@@ -71,7 +82,7 @@
 
 ---
 
-## Phase 6 — Writer ve Git Entegrasyonu
+## Phase 7 — Writer ve Git Entegrasyonu
 
 - [ ] `src/core/writer.py` — output dosyasını yaz, active'i güncelle
 - [ ] `src/core/git.py` — git entegrasyonu
@@ -84,7 +95,7 @@
 
 ---
 
-## Phase 7 — Deployment
+## Phase 8 — Deployment
 
 - [ ] `src/core/deployment.py` — active build'i `~/.config/niri/config.kdl`'e kopyala
 - [ ] `src/core/reload.py` — `niri msg reload` çalıştır, sonucu yakala
@@ -93,7 +104,7 @@
 
 ---
 
-## Phase 8 — Theme Desteği
+## Phase 9 — Theme Desteği
 
 - [ ] `src/core/theme.py`
   - [ ] Aktif theme'i bul
@@ -103,7 +114,7 @@
 
 ---
 
-## Phase 9 — CLI
+## Phase 10 — CLI
 
 - [ ] `niric.py` içindeki tüm komutlar
   - [ ] `build`
@@ -118,7 +129,7 @@
 
 ---
 
-## Phase 10 — Watcher
+## Phase 11 — Watcher
 
 - [ ] `src/core/watcher.py`
   - [ ] Workspace'teki dosya değişikliklerini izle
@@ -127,7 +138,7 @@
 
 ---
 
-## Phase 11 — v1.0
+## Phase 12 — v1.0
 
 - [ ] Tüm phase'ler tamamlandı
 - [ ] Tüm testler geçiyor

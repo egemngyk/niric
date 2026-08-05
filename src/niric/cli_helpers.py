@@ -26,7 +26,7 @@ def require_workspace() -> Path | None:
 
 def build_logger(workspace: Path) -> Logger:
     config = Config(workspace)
-    return Logger(config.build_log_path)
+    return Logger(config.build_log_file)
 
 def confirm(message: str) -> bool:
     return console.ask(message, default="y").lower() == "y"

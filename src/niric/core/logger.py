@@ -18,6 +18,8 @@ class Logger:
 
         self.logger.addHandler(handler)
 
+    def success(self, message: str):
+        self.logger.info(message)
 
     def debug(self, message: str):
         self.logger.debug(message)

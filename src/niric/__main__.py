@@ -1,7 +1,7 @@
 import typer
 from pathlib import Path
 
-from niric.core import Config, Initializer
+from niric.core import Config, Initializer, Scanner
 from niric.models import InitStatus
 
 from niric.cli_helpers import require_workspace, build_logger, confirm
@@ -23,10 +23,12 @@ def version():
     console.info(f"Niric v{Config.VERSION}")
 
 @app.command()
-def init(path: Path = typer.Argument(DEFAULT_WORKSPACE)):
+def init(path: Path = typer.Argument(default=None)):
     """
     Initialize Niric workspace and core services.
     """
+    if path is None:
+        path = Path.cwd() / "niric"
 
     console.debug(f"Initializing Niric workspace at {path}")
 
@@ -46,7 +48,7 @@ def init(path: Path = typer.Argument(DEFAULT_WORKSPACE)):
         
     result = initializer.initialize(path)
 
-    if result.status == InitStatus.OK:
+    if result.status == InitStatus.SUCCESS:
         global_logger.success(f"Niric workspace initialized at {path}")
 
         workspace_logger = build_logger(path)
@@ -70,7 +72,17 @@ def status():
     Show Niric workspace status.
     """
 
-    require_workspace()
+    workspace = require_workspace()
+    if workspace is None:
+        return
+
+    console.info(f"Active workspace: {workspace}")
+    scanner = Scanner(workspace)
+    scanned = scanner.scan_all()
+
+    console.info("Workspace contents:")
+    for category, files in scanned.items():
+        console.info(f"  - {category}: {len(files)} file(s)")
 
 @app.command()
 def build():
@@ -87,7 +99,13 @@ def build():
 
     console.info("Starting build")
 
-    workspace_logger.info("Build command started")
+    scanner = Scanner(workspace)
+
+    console.debug("Scanning")
+    console.success(f"Found {len(scanner.scan_modules())} modules, {len(scanner.scan_binds())} binds, {len(scanner.scan_themes())} themes, and {len(scanner.scan_scripts())} scripts")
+    
+    workspace_logger.info(f"Found {len(scanner.scan_modules())} modules, {len(scanner.scan_binds())} binds, {len(scanner.scan_themes())} themes, and {len(scanner.scan_scripts())} scripts")
+    global_logger.info(f"Found {len(scanner.scan_modules())} modules, {len(scanner.scan_binds())} binds, {len(scanner.scan_themes())} themes, and {len(scanner.scan_scripts())} scripts at {workspace}")
 
     console.warning("Build system not implemented yet")
 

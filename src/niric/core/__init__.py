@@ -3,6 +3,7 @@ from .console import Console
 from .logger import Logger
 from .workspace import WorkspaceTarget
 from .initializer import Initializer
+from .scanner import Scanner
 
 __all__ = [
     "Config",
@@ -10,4 +11,5 @@ __all__ = [
     "Logger",
     "WorkspaceTarget",
     "Initializer",
+    "Scanner",
 ]
