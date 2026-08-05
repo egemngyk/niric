@@ -1,0 +1,7 @@
+// @name: animations
+// @description: Window opening and workspace transitions animations
+// @version: 1.0.0
+// @author: Egemen Geyik
+// @enabled: true
+// @require: window-rules
+

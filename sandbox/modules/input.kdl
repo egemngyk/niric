@@ -1,0 +1,8 @@
+// @name: input
+// @description: Keyboard, mouse, and touchpad input settings
+// @version: 1.0.0
+// @author: Egemen Geyik
+// @enabled: true
+// @require: outputs
+// @optional: gestures
+

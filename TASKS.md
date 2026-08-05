@@ -39,11 +39,11 @@
 
 ## Phase 3 — Metadata Parser
 
-- [ ] Module metadata oku (@name, @require, @optional, @enabled)
-- [ ] Bind metadata oku
-- [ ] Theme metadata oku
-- [ ] Script metadata oku
-- [ ] Metadata nesnelerini oluştur
+- [x] Module metadata oku (@name, @require, @optional, @enabled)
+- [x] Bind metadata oku
+- [x] Theme metadata oku
+- [x] Script metadata oku
+- [x] Metadata nesnelerini oluştur
 - [ ] Parser testleri
 
 ---

@@ -1,0 +1,7 @@
+// @name: window-rules
+// @description: Rules for window matching and behavior
+// @version: 1.0.0
+// @author: Egemen Geyik
+// @enabled: true
+// @require: layout
+

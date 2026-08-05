@@ -1,21 +1,33 @@
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List
 
+@dataclass(slots=True)
+class SourceModule:
+    """
+    In-memory representation of a Niric module.
+    """
 
-@dataclass
-class Module:
-    """
-    In-memory representation of a module file.
-    """
-    name: str                                   # Module name (e.g. "layout")
-    path: Path                                  # File path (e.g. "modules/layout.kdl")
-    content: str = ""                           # KDL text inside the file
-    requires: List[str] = field(default_factory=list) # Required modules (@require)
-    optional_requires: List[str] = field(default_factory=list) # Optional modules (@optional)
-    enabled: bool = True                        # Module enabled state (@enabled)
+    name: str
+    path: Path
+    content: str
+
+    description: str = ""
+    version: str = ""
+    author: str = ""
     
-    @property
-    def is_empty(self) -> bool:
-        """Checks if the module content is empty"""
-        return not self.content.strip()
+    enabled: str = True
+
+    tags: list[str] = field(default_factory=list)
+
+@dataclass(slots=True)
+class Module(SourceModule):
+    requires: list[str] = field(default_factory=list)
+
+@dataclass(slots=True)
+class Theme(SourceModule):
+    pass
+
+@dataclass(slots=True)
+class Script(SourceModule):
+    shell: str = ""
+    

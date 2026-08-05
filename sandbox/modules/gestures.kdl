@@ -1,0 +1,7 @@
+// @name: gestures
+// @description: Touchpad and screen gesture bindings
+// @version: 1.0.0
+// @author: Egemen Geyik
+// @enabled: true
+// @require: input
+

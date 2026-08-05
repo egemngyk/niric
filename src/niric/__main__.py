@@ -1,7 +1,7 @@
 import typer
 from pathlib import Path
 
-from niric.core import Config, Initializer, Scanner
+from niric.core import Config, Initializer, Scanner, Parser
 from niric.models import InitStatus
 
 from niric.cli_helpers import require_workspace, build_logger, confirm
@@ -99,13 +99,24 @@ def build():
 
     console.info("Starting build")
 
-    scanner = Scanner(workspace)
-
     console.debug("Scanning")
-    console.success(f"Found {len(scanner.scan_modules())} modules, {len(scanner.scan_binds())} binds, {len(scanner.scan_themes())} themes, and {len(scanner.scan_scripts())} scripts")
+    scanner = Scanner(workspace)
+    modules = scanner.scan_modules()
+    binds = scanner.scan_binds()
+    themes = scanner.scan_themes()
+    scripts = scanner.scan_scripts()
+    console.success(f"Found {len(modules)} modules, {len(binds)} binds, {len(themes)} themes, and {len(scripts)} scripts")
     
-    workspace_logger.info(f"Found {len(scanner.scan_modules())} modules, {len(scanner.scan_binds())} binds, {len(scanner.scan_themes())} themes, and {len(scanner.scan_scripts())} scripts")
-    global_logger.info(f"Found {len(scanner.scan_modules())} modules, {len(scanner.scan_binds())} binds, {len(scanner.scan_themes())} themes, and {len(scanner.scan_scripts())} scripts at {workspace}")
+    workspace_logger.info(f"Found {len(modules)} modules, {len(binds)} binds, {len(themes)} themes, and {len(scripts)} scripts")
+    global_logger.info(f"Found {len(modules)} modules, {len(binds)} binds, {len(themes)} themes, and {len(scripts)} scripts at {workspace}")
+    
+    console.debug("Parsing")
+    parser = Parser(workspace)
+    parsed_modules = parser.parse_modules(modules+binds)
+    parsed_themes = parser.parse_themes(themes)
+    parsed_scripts = parser.parse_scripts(scripts)
+    console.success(f"Parsed")
+
 
     console.warning("Build system not implemented yet")
 

@@ -1,0 +1,7 @@
+// @name: layer-rules
+// @description: Rules for layer-shell surfaces like bars and notifications
+// @version: 1.0.0
+// @author: Egemen Geyik
+// @enabled: true
+// @require: layout
+

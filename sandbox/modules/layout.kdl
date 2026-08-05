@@ -1,0 +1,8 @@
+// @name: layout
+// @description: Main window layout configuration
+// @version: 1.0.0
+// @author: Egemen Geyik
+// @enabled: true
+// @require: input
+// @optional: animations
+

@@ -1,0 +1,7 @@
+// @name: outputs
+// @description: Display monitor configurations and scales
+// @version: 1.0.0
+// @author: Egemen Geyik
+// @enabled: true
+// @require: variables
+

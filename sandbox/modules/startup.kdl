@@ -1,0 +1,7 @@
+// @name: startup
+// @description: Startup applications and background daemons
+// @version: 1.0.0
+// @author: Egemen Geyik
+// @enabled: true
+// @optional: scripts
+

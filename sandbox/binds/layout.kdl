@@ -1,0 +1,6 @@
+// @name: layout
+// @description: Duplicate layout bindings module for testing name collisions
+// @version: 1.0.0
+// @author: Egemen Geyik
+// @enabled: true
+
